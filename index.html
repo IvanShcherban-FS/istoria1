@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Розвиток Кінематографу</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5ead6;
+    --gold: #c9962a;
+    --gold-light: #e8c060;
+    --dark: #0e0b07;
+    --brown: #3a2410;
+    --red: #8b1a1a;
+    --silver: #c8c0b0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 30px 20px;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .poster {
+    width: 800px;
+    background: var(--dark);
+    position: relative;
+    overflow: hidden;
+    border: 3px solid var(--gold);
+    box-shadow: 0 0 60px rgba(201,150,42,0.3), inset 0 0 80px rgba(0,0,0,0.8);
+  }
+
+  /* Film strip top */
+  .filmstrip {
+    width: 100%;
+    height: 56px;
+    background: #111;
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+  }
+  .filmstrip::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 18px;
+    background: repeating-linear-gradient(90deg, transparent 0, transparent 18px, var(--dark) 18px, var(--dark) 24px);
+    border-bottom: 1px solid #333;
+  }
+  .filmstrip::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 18px;
+    background: repeating-linear-gradient(90deg, transparent 0, transparent 18px, var(--dark) 18px, var(--dark) 24px);
+    border-top: 1px solid #333;
+  }
+  .filmstrip-frames {
+    display: flex;
+    gap: 4px;
+    padding: 0 24px;
+    animation: scroll-frames 20s linear infinite;
+  }
+  .frame {
+    width: 32px;
+    height: 20px;
+    background: linear-gradient(135deg, #2a1a0a, #1a0e05);
+    border: 1px solid #444;
+    flex-shrink: 0;
+    border-radius: 1px;
+  }
+  @keyframes scroll-frames {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* Header */
+  .header {
+    padding: 40px 50px 20px;
+    text-align: center;
+    position: relative;
+  }
+  .header::before {
+    content: '★ НАЙВАЖЛИВІШІ ДОСЯГНЕННЯ НАУКИ І ТЕХНІКИ ★';
+    display: block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-bottom: 16px;
+    opacity: 0.8;
+  }
+  .main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 74px;
+    font-weight: 900;
+    line-height: 0.9;
+    color: var(--cream);
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    text-shadow: 4px 4px 0 var(--brown), 0 0 40px rgba(201,150,42,0.2);
+    position: relative;
+  }
+  .main-title span {
+    color: var(--gold);
+    display: block;
+    font-style: italic;
+    font-size: 86px;
+  }
+  .subtitle-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 20px 0 10px;
+  }
+  .subtitle-line::before,
+  .subtitle-line::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+  .subtitle-line::after {
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+  .subtitle-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 6px;
+    color: var(--gold-light);
+  }
+
+  /* Years banner */
+  .years-banner {
+    background: var(--gold);
+    padding: 8px 0;
+    text-align: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 8px;
+    color: var(--dark);
+  }
+
+  /* Main content */
+  .content {
+    padding: 30px 44px;
+  }
+
+  /* Intro quote */
+  .intro-quote {
+    text-align: center;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--silver);
+    line-height: 1.6;
+    padding: 0 20px 28px;
+    border-bottom: 1px solid rgba(201,150,42,0.3);
+    margin-bottom: 28px;
+  }
+  .intro-quote::before { content: '"'; font-size: 48px; color: var(--gold); line-height: 0; vertical-align: -20px; margin-right: 4px; }
+  .intro-quote::after { content: '"'; font-size: 48px; color: var(--gold); line-height: 0; vertical-align: -20px; margin-left: 4px; }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding-left: 0;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 74px;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), rgba(201,150,42,0.1));
+  }
+
+  .era {
+    margin-bottom: 28px;
+    display: flex;
+    gap: 0;
+    position: relative;
+    animation: fadeIn 0.6s ease forwards;
+    opacity: 0;
+  }
+  .era:nth-child(1) { animation-delay: 0.1s; }
+  .era:nth-child(2) { animation-delay: 0.2s; }
+  .era:nth-child(3) { animation-delay: 0.3s; }
+  .era:nth-child(4) { animation-delay: 0.4s; }
+  .era:nth-child(5) { animation-delay: 0.5s; }
+  .era:nth-child(6) { animation-delay: 0.6s; }
+  .era:nth-child(7) { animation-delay: 0.7s; }
+
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  .era-year {
+    width: 74px;
+    flex-shrink: 0;
+    padding-right: 20px;
+    text-align: right;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--gold);
+    padding-top: 4px;
+    position: relative;
+  }
+  .era-year::after {
+    content: '';
+    position: absolute;
+    right: -6px;
+    top: 10px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--dark);
+    box-shadow: 0 0 8px var(--gold);
+  }
+
+  .era-body {
+    flex: 1;
+    padding-left: 24px;
+    border-left: none;
+  }
+  .era-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 5px;
+  }
+  .era-title .emoji {
+    margin-right: 6px;
+  }
+  .era-desc {
+    font-size: 14.5px;
+    color: var(--silver);
+    line-height: 1.65;
+  }
+  .era-tag {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 2px 10px;
+    background: rgba(201,150,42,0.12);
+    border: 1px solid rgba(201,150,42,0.35);
+    border-radius: 2px;
+    font-size: 11px;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 2px;
+    color: var(--gold-light);
+  }
+
+  /* Divider ornament */
+  .ornament {
+    text-align: center;
+    color: var(--gold);
+    font-size: 20px;
+    letter-spacing: 12px;
+    padding: 10px 0 24px;
+    opacity: 0.6;
+  }
+
+  /* Achievements grid */
+  .achievements-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    margin: 0 0 30px;
+  }
+  .achievement-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,150,42,0.2);
+    padding: 14px 16px;
+    text-align: center;
+    position: relative;
+    transition: all 0.3s ease;
+  }
+  .achievement-card:hover {
+    background: rgba(201,150,42,0.07);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+  .achievement-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 30px; height: 2px;
+    background: var(--gold);
+  }
+  .achievement-icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .achievement-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+  .achievement-sub {
+    font-size: 11.5px;
+    color: var(--silver);
+    opacity: 0.8;
+  }
+
+  /* Bottom strip */
+  .bottom-strip {
+    background: linear-gradient(135deg, var(--brown), #1a0e05);
+    border-top: 2px solid var(--gold);
+    padding: 16px 44px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .bottom-strip .left {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    opacity: 0.7;
+  }
+  .bottom-strip .center {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--cream);
+    opacity: 0.6;
+  }
+  .bottom-strip .right {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    opacity: 0.7;
+  }
+
+  /* Film strip bottom */
+  .filmstrip-bottom {
+    transform: scaleY(-1);
+  }
+
+  /* Decorative corner */
+  .corner {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border-color: var(--gold);
+    border-style: solid;
+    opacity: 0.5;
+  }
+  .corner-tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; }
+  .corner-tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; }
+  .corner-bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; }
+  .corner-br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; }
+
+  /* Projector beam effect */
+  .projector-beam {
+    position: absolute;
+    top: 56px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 60px solid transparent;
+    border-right: 60px solid transparent;
+    border-top: 120px solid rgba(201,150,42,0.04);
+    pointer-events: none;
+  }
+
+  .section-header {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 18px;
+    opacity: 0.7;
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="corner corner-tl"></div>
+  <div class="corner corner-tr"></div>
+  <div class="corner corner-bl"></div>
+  <div class="corner corner-br"></div>
+  <div class="projector-beam"></div>
+
+  <!-- Top film strip -->
+  <div class="filmstrip">
+    <div class="filmstrip-frames">
+      <!-- 40 frames repeated for seamless loop -->
+      <div class="frame"></div><div class="frame"></div><div class="frame"></div><div class="frame"></div>
+      <div class="frame"></div><div class="frame"></div><div class="frame"></div><div class="frame"></div>
+      <div class="frame"></div><div class="frame"></div><div class="frame"></div><div class="frame"></div>
+      <div class="frame"></div><div class="frame"></div><div class="frame"></div><div class="frame"></div>
+      <div class="frame"></div><div class="frame"></div><div class="frame"></div><div class="frame"></div>
+      <div class="frame"></div><div class="frame"></div><div class="frame"></div><div class="frame"></div>
+      <div class="frame"></div><div class="frame"></div><div class="frame"></div><div class="frame"></div>
+      <div class="frame"></div><div class="frame"></div><div class="frame"></div><div class="frame"></div>
+      <div class="frame"></div><div class="frame"></div><div class="frame"></div><div class="frame"></div>
+      <div class="frame"></div><div class="frame"></div><div class="frame"></div><div class="frame"></div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="main-title">
+      Розвиток
+      <span>Кінематографу</span>
+    </div>
+    <div class="subtitle-line">
+      <span class="subtitle-text">Робив Щербань Іван</span>
+    </div>
+  </div>
+
+  <div class="years-banner">1888 · 1895 · 1927 · 1950 · 1975 · 2000 · 2020</div>
+
+  <!-- Content -->
+  <div class="content">
+    <div class="intro-quote">
+      Кіно — це мистецтво, що поєднало науку й уяву, перетворивши світло і тінь на живу історію людства
+    </div>
+
+    <!-- Timeline -->
+    <div class="section-header">▸ ХРОНОЛОГІЯ КЛЮЧОВИХ ВІДКРИТТІВ ◂</div>
+    <div class="timeline">
+
+      <div class="era">
+        <div class="era-year">1888</div>
+        <div class="era-body">
+          <div class="era-title">🎞 Перший плівковий запис</div>
+          <div class="era-desc">Луї Лепренс знімає «Сцену в саду Раундхей» — найдавніший відомий кінофільм у світі. Камера фіксує рух на целулоїдній плівці з частотою 12 кадрів/с.</div>
+          <span class="era-tag">Великобританія</span>
+        </div>
+      </div>
+
+      <div class="era">
+        <div class="era-year">1895</div>
+        <div class="era-body">
+          <div class="era-title">🎬 Народження кінематографа</div>
+          <div class="era-desc">Брати Люм'єр демонструють «Синематограф» у Парижі — перший публічний кіносеанс для платної аудиторії. «Прибуття потяга на вокзал Ла Сьйота» вражає глядачів.</div>
+          <span class="era-tag">Франція · Патент Люм'єр</span>
+        </div>
+      </div>
+
+      <div class="era">
+        <div class="era-year">1927</div>
+        <div class="era-body">
+          <div class="era-title">🔊 Ера звукового кіно</div>
+          <div class="era-desc">Виходить «Співак джазу» — перший повнометражний звуковий фільм. Технологія Vitaphone синхронізує звук із зображенням. Ера «Великого Німого» завершується.</div>
+          <span class="era-tag">Голлівуд · Warner Bros.</span>
+        </div>
+      </div>
+
+      <div class="era">
+        <div class="era-year">1935</div>
+        <div class="era-body">
+          <div class="era-title">🌈 Тріумф кольору — Technicolor</div>
+          <div class="era-desc">«Мятеж на "Баунті"» — перший фільм у триколірному Technicolor. Процес використовує три окремі чорно-білі плівки через кольорові світлофільтри, створюючи насичену палітру.</div>
+          <span class="era-tag">Кольорова революція</span>
+        </div>
+      </div>
+
+      <div class="era">
+        <div class="era-year">1953</div>
+        <div class="era-body">
+          <div class="era-title">📐 Широкоформатне зображення</div>
+          <div class="era-desc">CinemaScope та широкоформатний екран (2.35:1) відповідають на загрозу телебачення. Стереозвук і панорамне зображення дарують нові глядацькі враження від «Одягатись».</div>
+          <span class="era-tag">Широкий екран · Стерео</span>
+        </div>
+      </div>
+
+      <div class="era">
+        <div class="era-year">1975</div>
+        <div class="era-body">
+          <div class="era-title">💾 Dolby Stereo і нова акустика</div>
+          <div class="era-desc">«Щелепа» Спілберга та «Зоряні війни» революціонізують звуковий дизайн із Dolby Stereo. Починається ера блокбастерів — кіно як видовище масштабу.</div>
+          <span class="era-tag">Dolby · Блокбастер</span>
+        </div>
+      </div>
+
+      <div class="era">
+        <div class="era-year">1993</div>
+        <div class="era-body">
+          <div class="era-title">🦕 Цифрові спецефекти (CGI)</div>
+          <div class="era-desc">«Парк Юрського Періоду» Спілберга демонструє фотореалістичних динозаврів засобами CGI від ILM. Межа між реальним та цифровим стирається назавжди.</div>
+          <span class="era-tag">CGI · ILM · Спілберг</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="ornament">— ✦ —</div>
+
+    <!-- Tech achievements grid -->
+    <div class="section-header">▸ ТЕХНІЧНІ ДОСЯГНЕННЯ XX–XXI СТ. ◂</div>
+    <div class="achievements-grid">
+      <div class="achievement-card">
+        <span class="achievement-icon">📽️</span>
+        <div class="achievement-name">IMAX</div>
+        <div class="achievement-sub">70-мм плівка, зображення у 10× більше за стандарт</div>
+      </div>
+      <div class="achievement-card">
+        <span class="achievement-icon">🎭</span>
+        <div class="achievement-name">3D Кіно</div>
+        <div class="achievement-sub">«Аватар» 2009 — 3D-революція Кемерона</div>
+      </div>
+      <div class="achievement-card">
+        <span class="achievement-icon">🔵</span>
+        <div class="achievement-name">4K / HDR</div>
+        <div class="achievement-sub">Ультрависока чіткість та широкий діапазон яскравості</div>
+      </div>
+      <div class="achievement-card">
+        <span class="achievement-icon">🎙️</span>
+        <div class="achievement-name">Dolby Atmos</div>
+        <div class="achievement-sub">Об'ємний звук із 128 аудіодоріжками</div>
+      </div>
+      <div class="achievement-card">
+        <span class="achievement-icon">🤖</span>
+        <div class="achievement-name">AI у кіно</div>
+        <div class="achievement-sub">Deepfake, штучне освітлення та генерація сцен</div>
+      </div>
+      <div class="achievement-card">
+        <span class="achievement-icon">☁️</span>
+        <div class="achievement-name">Стрімінг</div>
+        <div class="achievement-sub">Netflix, Disney+ — нова ера цифрового розповсюдження</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom strip -->
+  <div class="bottom-strip">
+    <div class="left">НАУКА · ТЕХНІКА</div>
+    <div class="center">«Кіно — найважливіше з усіх мистецтв»</div>
+    <div class="right">1888 — СЬОГОДНІ</div>
+  </div>
+
+  <!-- Bottom film strip -->
+  <div class="filmstrip filmstrip-bottom">
+    <div class="filmstrip-frames">
+      <div class="frame"></div><div class="frame"></div><div class="frame"></div><div class="frame"></div>
+      <div class="frame"></div><div class="frame"></div><div class="frame"></div><div class="frame"></div>
+      <div class="frame"></div><div class="frame"></div><div class="frame"></div><div class="frame"></div>
+      <div class="frame"></div><div class="frame"></div><div class="frame"></div><div class="frame"></div>
+      <div class="frame"></div><div class="frame"></div><div class="frame"></div><div class="frame"></div>
+      <div class="frame"></div><div class="frame"></div><div class="frame"></div><div class="frame"></div>
+      <div class="frame"></div><div class="frame"></div><div class="frame"></div><div class="frame"></div>
+      <div class="frame"></div><div class="frame"></div><div class="frame"></div><div class="frame"></div>
+      <div class="frame"></div><div class="frame"></div><div class="frame"></div><div class="frame"></div>
+      <div class="frame"></div><div class="frame"></div><div class="frame"></div><div class="frame"></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
+#   i s t o r i a 1  
+ 
